@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
+  <title>Habitly — Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">H</span><span>habitly<span class="brand-dot">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-link active" data-view="today"><span>◷</span> Today</button>
+      <button class="nav-link" data-view="calendar"><span>▦</span> Calendar</button>
+      <button class="nav-link" data-view="analytics"><span>⌁</span> Analytics</button>
+      <div class="side-label side-label-spaced">MANAGE</div>
+      <button class="nav-link" data-view="habits"><span>☷</span> All habits</button>
+      <button class="nav-link" data-view="settings"><span>⚙</span> Settings</button>
+      <div class="sidebar-bottom">
+        <div class="sync-card local-save-card"><span class="sync-dot online"></span><div><b>Saved on this device</b><small>Private local storage</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Today</b></div>
+        <div class="top-actions"><span class="today-date" id="top-date"></span><button class="icon-button" id="theme-toggle" title="Toggle theme">◐</button><button class="primary-button small" id="quick-add">＋ Add habit</button></div>
+      </header>
+
+      <section class="view active" id="view-today">
+        <div class="welcome-row"><div><div class="eyebrow" id="welcome-date">YOUR DAILY SPACE</div><div class="mobile-greeting">Good morning!</div><h1>Make today <span>count.</span></h1><p class="subheading">Start Recording your progress.</p></div><div class="day-chip"><span class="day-chip-icon">✦</span><span><b id="day-number">DAY 01</b><small>Keep showing up</small></span></div></div>
+        <div class="overview-grid">
+          <article class="stat-card progress-card"><div class="stat-top"><span>Today's progress</span><span class="stat-icon">◉</span></div><div class="progress-main"><strong id="today-percent">0%</strong><span id="today-fraction">0 of 0 completed</span></div><div class="progress-track"><div id="today-progress-bar"></div></div><small class="muted" id="progress-message">Start with one small win.</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Current streak</span><span class="stat-icon">↗</span></div><div class="stat-number" id="current-streak">0 <small>days</small></div><small class="muted">Across your active habits</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Best habit</span><span class="stat-icon">✧</span></div><div class="stat-number stat-name" id="best-habit">—</div><small class="muted" id="best-habit-rate">Complete habits to see your best</small></article>
+        </div>
+        <article class="mobile-goal-card"><div class="mobile-goal-icon">◎</div><div class="mobile-goal-copy"><b>Today’s goal</b><small id="mobile-goal-caption">Complete 3 habits</small></div><strong id="mobile-goal-count">0 / 3</strong><div class="mobile-goal-track"><span id="mobile-goal-bar"></span></div></article><div class="section-heading"><div><div class="eyebrow">YOUR ROUTINE</div><h2>Today's habits</h2></div><button class="text-button" id="manage-habits">Manage habits <span>→</span></button></div>
+        <div class="habit-list" id="today-habits"></div>
+        <article class="panel mobile-weekly-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR CONSISTENCY</div><h2>Weekly analytics</h2></div><button class="text-button" id="mobile-weekly-details">View details →</button></div><div class="bar-chart mobile-bar-chart" id="mobile-weekly-chart"></div></article><div class="empty-state" id="today-empty"><div class="empty-icon">✦</div><h3>Your routine starts here</h3><p>Add your first habit and start building consistency.</p><button class="primary-button" id="empty-add">＋ Create a habit</button></div>
+      </section>
+
+      <section class="view" id="view-habits">
+        <div class="page-heading"><div><div class="eyebrow">YOUR PERSONAL ROUTINE</div><h1>All habits</h1><p class="subheading">Create, organise and fine-tune your daily habits.</p></div><button class="primary-button" id="add-habit-page">＋ Add habit</button></div>
+        <div class="filter-row"><div class="filter-pills" id="category-filters"><button class="filter-pill active" data-category="All">All habits</button><button class="filter-pill" data-category="Health">Health</button><button class="filter-pill" data-category="Fitness">Fitness</button><button class="filter-pill" data-category="Learning">Learning</button><button class="filter-pill" data-category="Personal">Personal</button></div><span class="muted" id="habit-count">0 habits</span></div>
+        <div class="habit-list" id="all-habits"></div>
+        <div class="empty-state compact" id="all-empty"><div class="empty-icon">☷</div><h3>No habits yet</h3><p>Your habits will appear here once you add them.</p></div>
+      </section>
+
+      <section class="view" id="view-calendar">
+        <div class="page-heading"><div><div class="eyebrow">CONSISTENCY OVER TIME</div><h1>Calendar</h1><p class="subheading">Look back at the effort you have put in.</p></div></div>
+        <article class="panel calendar-panel"><div class="calendar-header"><button class="icon-button" id="prev-month">‹</button><h2 id="calendar-month">Month YYYY</h2><button class="icon-button" id="next-month">›</button></div><div class="calendar-weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="calendar-grid" id="calendar-grid"></div><div class="calendar-legend"><span><i class="legend-dot low"></i> Getting started</span><span><i class="legend-dot mid"></i> Good progress</span><span><i class="legend-dot high"></i> All done</span></div></article>
+        <article class="panel selected-day-panel"><div><div class="eyebrow">SELECTED DAY</div><h2 id="selected-day-title">Choose a date</h2></div><div id="selected-day-details" class="selected-day-details muted">Select a day on the calendar to view your habit activity.</div></article>
+      </section>
+
+      <section class="view" id="view-analytics">
+        <div class="page-heading"><div><div class="eyebrow">YOUR PROGRESS, MADE VISIBLE</div><h1>Analytics</h1><p class="subheading">Understand your patterns and celebrate your consistency.</p></div></div>
+        <div class="overview-grid analytics-stats"><article class="stat-card"><div class="stat-top"><span>Completion rate</span><span class="stat-icon">◉</span></div><div class="stat-number" id="analytics-rate">0%</div><small class="muted">For the last 7 days</small></article><article class="stat-card"><div class="stat-top"><span>Completed check-ins</span><span class="stat-icon">✓</span></div><div class="stat-number" id="analytics-checkins">0</div><small class="muted">Last 7 days</small></article><article class="stat-card"><div class="stat-top"><span>Longest streak</span><span class="stat-icon">↗</span></div><div class="stat-number" id="longest-streak">0 <small>days</small></div><small class="muted">Your personal record</small></article></div>
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">LAST 7 DAYS</div><h2>Weekly activity</h2></div><span class="chart-note">Completed habits</span></div><div class="bar-chart" id="weekly-chart"></div></article>
+        <article class="panel"><div class="panel-heading"><div><div class="eyebrow">HABIT BREAKDOWN</div><h2>How each habit is doing</h2></div></div><div id="habit-breakdown" class="breakdown-list"></div></article>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Settings</h1><p class="subheading">Personalise your habit-tracking experience.</p></div></div>
+        <article class="panel settings-panel"><div class="setting-row"><div><b>Appearance</b><p>Choose how Habitly looks on your device.</p></div><div class="segmented"><button data-theme="dark" class="theme-choice active">Dark</button><button data-theme="light" class="theme-choice">Light</button></div></div><div class="setting-row"><div><b>Daily goal</b><p>How many habits would you like to complete each day?</p></div><div class="goal-control"><button id="goal-minus">−</button><strong id="goal-value">3</strong><button id="goal-plus">＋</button></div></div><div class="setting-row"><div><b>Device storage</b><p>Your habits, check-ins and preferences are saved in this browser on this device. No account needed.</p></div><span class="storage-status">● Saved locally</span></div><div class="setting-row"><div><b>Data backup</b><p>Download a backup file to move your data to another device manually.</p></div><button class="secondary-button" id="export-data">Export JSON</button></div></article>
+      </section>
+      <footer class="footer">Made for progress, not perfection. <span>HABITLY © 2026</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Main navigation"><button class="mobile-tab active" data-mobile-view="today"><span>⌂</span><small>Home</small></button><button class="mobile-tab" data-mobile-view="analytics"><span>▥</span><small>Analytics</small></button><button class="mobile-add" id="mobile-add-habit" aria-label="Add habit">＋</button><button class="mobile-tab" data-mobile-view="calendar"><span>▦</span><small>Calendar</small></button><button class="mobile-tab" data-mobile-view="settings"><span>⚙</span><small>Settings</small></button></nav>
+  <div class="modal-backdrop" id="habit-modal"><div class="modal"><div class="modal-heading"><div><div class="eyebrow">BUILD YOUR ROUTINE</div><h2 id="modal-title">Create a habit</h2></div><button class="icon-button close-modal" data-close="habit-modal">×</button></div><form id="habit-form"><input type="hidden" id="habit-id"><label>Habit name<input id="habit-name" maxlength="48" placeholder="e.g. Read 10 pages" required></label><div class="form-grid"><label>Category<select id="habit-category"><option>Health</option><option>Fitness</option><option>Learning</option><option>Personal</option><option>Work</option><option>Mindfulness</option></select></label><label>Icon<select id="habit-icon"><option>✦</option><option>💧</option><option>🏃</option><option>📚</option><option>🧘</option><option>💪</option><option>🎯</option><option>🌱</option><option>✍</option><option>💤</option></select></label></div><label>Schedule<select id="habit-schedule"><option value="daily">Every day</option><option value="weekdays">Weekdays (Mon–Fri)</option><option value="weekends">Weekends</option><option value="custom">Choose days</option></select></label><div class="day-picker" id="day-picker"><label><input type="checkbox" value="1"> Mon</label><label><input type="checkbox" value="2"> Tue</label><label><input type="checkbox" value="3"> Wed</label><label><input type="checkbox" value="4"> Thu</label><label><input type="checkbox" value="5"> Fri</label><label><input type="checkbox" value="6"> Sat</label><label><input type="checkbox" value="0"> Sun</label></div><div class="modal-actions"><button type="button" class="secondary-button close-modal" data-close="habit-modal">Cancel</button><button type="submit" class="primary-button">Save habit</button></div></form></div></div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
